@@ -1,317 +1,464 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap');
+/* ══════════════════════════════════════════════
+   StudyAI — Estética pastel rosa & lila
+   Fuentes: Playfair Display (títulos) + Lexend (cuerpo)
+   ══════════════════════════════════════════════ */
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lexend:wght@300;400;500;600;700&display=swap');
+
+/* ── Variables ── */
 :root {
-  --primary: #cdb4db;
-  --secondary: #a2d2ff;
-  --accent: #ffc8dd;
-  --bg: #f8f9fc;
-  --card: rgba(255,255,255,0.7);
-  --text: #444;
-  --subtext: #777;
+    --rosa-suave:    #fce4ec;
+    --rosa-medio:    #f8bbd0;
+    --rosa-fuerte:   #f48fb1;
+    --rosa-vivo:     #ec407a;
+    --lila-suave:    #f3e5f5;
+    --lila-medio:    #e1bee7;
+    --lila-fuerte:   #ce93d8;
+    --lila-vivo:     #ab47bc;
+    --lavanda:       #ede7f6;
+    --crema:         #fff8fb;
+    --blanco:        #ffffff;
+    --texto-oscuro:  #3d2c4e;
+    --texto-medio:   #7a5e8a;
+    --texto-suave:   #b89ec4;
+    --sombra-s:      0 2px 12px rgba(206,147,216,0.12);
+    --sombra-m:      0 6px 24px rgba(206,147,216,0.20);
+    --sombra-l:      0 12px 40px rgba(206,147,216,0.28);
+    --radio:         16px;
+    --radio-lg:      24px;
 }
 
-/* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Quicksand', sans-serif;
+/* ── Preservar fuente de iconos de Streamlit (Material Symbols) ── */
+.material-symbols-rounded,
+[data-testid] span[class*="material"],
+span[class*="material-symbols"],
+[class*="MaterialSymbol"],
+[data-baseweb="icon"] {
+    font-family: 'Material Symbols Rounded' !important;
 }
 
-/* FONDO */
-body {
-  background: linear-gradient(135deg, #f8f9fc, #eef1f7);
-  min-height: 100vh;
-  color: var(--text);
-  overflow-x: hidden;
+/* ── Reset tipografía — Lexend en todo excepto títulos ── */
+html, body {
+    font-family: 'Lexend', sans-serif !important;
 }
 
-/* BLOBS SUAVES */
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  z-index: 0;
-  opacity: 0.4;
+/* Forzar Lexend en contenedores de texto (no en iconos) */
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] a,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-baseweb="tab"] p,
+[data-baseweb="notification"] p,
+.stMarkdown p,
+.stMarkdown li,
+.element-container p,
+.element-container label,
+p, li, label {
+    font-family: 'Lexend', sans-serif !important;
 }
 
-.blob1 {
-  width: 250px;
-  height: 250px;
-  background: var(--accent);
-  top: -50px;
-  left: -50px;
+/* Restaurar visibilidad del botón del sidebar */
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stBaseButton-header"],
+button[kind="header"] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    color: var(--texto-oscuro) !important;
+    background: transparent !important;
 }
 
-.blob2 {
-  width: 250px;
-  height: 250px;
-  background: var(--secondary);
-  bottom: -50px;
-  right: -50px;
+/* Asegurar que los SVG e iconos internos de Streamlit se vean */
+[data-testid="collapsedControl"] svg,
+[data-testid="stBaseButton-header"] svg,
+header svg {
+    fill: var(--texto-oscuro) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
-/* NAVBAR */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 20px 40px;
-  position: relative;
-  z-index: 2;
+/* ── Fondo general con patrón sutil ── */
+.stApp {
+    background-color: #fdf6fb !important;
+    background-image:
+        radial-gradient(circle at 20% 20%, #f8bbd022 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, #e1bee722 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #fce4ec11 0%, transparent 70%) !important;
+    min-height: 100vh;
 }
 
-.logo {
-  font-weight: 600;
-  color: #6b5c7a;
+/* ── Sidebar ── */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #fdf2f8 0%, #f3e5f5 100%) !important;
+    border-right: 1.5px solid var(--rosa-medio) !important;
 }
 
-.nav-links a {
-  margin-left: 20px;
-  text-decoration: none;
-  color: var(--subtext);
-  transition: 0.3s;
+section[data-testid="stSidebar"] * {
+    color: var(--texto-oscuro) !important;
 }
 
-.nav-links a:hover {
-  color: #6b5c7a;
+section[data-testid="stSidebar"] .stTextInput > label {
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
-/* CONTENEDOR */
-.container {
-  max-width: 600px;
-  margin: auto;
-  text-align: center;
-  position: relative;
-  z-index: 1;
+/* ── Cabecera principal ── */
+.main-header {
+    text-align: center;
+    padding: 3rem 2rem 2.5rem;
+    background: linear-gradient(135deg, #ce93d8 0%, #f06292 55%, #ffb3c6 100%);
+    color: white;
+    border-radius: var(--radio-lg);
+    margin-bottom: 2rem;
+    box-shadow: var(--sombra-l);
+    position: relative;
+    overflow: hidden;
 }
 
-/* HEADER */
-.header {
-  margin: 40px 0;
-}
-
-.badge {
-  background: white;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  color: #6b5c7a;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
-
-h1 {
-  font-size: 3rem;
-  margin: 10px 0;
-  background: linear-gradient(90deg, #b8a2e3, #8ec5ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.subtitle {
-  color: var(--subtext);
-  font-size: 0.95rem;
-}
-
-/* MODOS */
-.modes {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
-}
-
-.mode {
-  padding: 10px 16px;
-  border-radius: 20px;
-  border: 1px solid #eee;
-  background: rgba(255,255,255,0.6);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  font-size: 0.9rem;
-}
-
-.mode:hover {
-  transform: translateY(-2px);
-}
-
-.mode.active {
-  background: #e7ddf5;
-  color: #6b5c7a;
-  border: none;
-}
-
-/* CARD */
-.card {
-  background: var(--card);
-  backdrop-filter: blur(12px);
-  padding: 30px;
-  border-radius: 20px;
-  margin-bottom: 25px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}
-
-.card-sub {
-  font-size: 0.85rem;
-  color: var(--subtext);
-  margin-bottom: 15px;
-}
-
-/* FILE */
-.file-label {
-  display: block;
-  margin: 15px 0;
-  padding: 12px;
-  border-radius: 12px;
-  background: #f3e8ff;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.file-label:hover {
-  background: #e9d8fd;
-}
-
-/* BOTÓN */
-.main-btn {
-  margin-top: 10px;
-  padding: 12px;
-  border-radius: 12px;
-  border: none;
-  background: linear-gradient(135deg, var(--secondary), var(--primary));
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.main-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(162,210,255,0.3);
-}
-
-/* RESULTADO */
-.result {
-  background: var(--card);
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-}
-
-.result h2 {
-  margin-bottom: 15px;
-  color: #6b5c7a;
-}
-
-/* FLASHCARD */
-.flashcard {
-  width: 100%;
-  height: 150px;
-  perspective: 1000px;
-  margin-top: 20px;
-}
-
-.card-inner {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-}
-
-.flashcard:hover .card-inner {
-  transform: rotateY(180deg);
-}
-
-.card-front,
-.card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 15px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  backface-visibility: hidden;
-  font-size: 0.9rem;
-}
-
-.card-front {
-  background: #f3e8ff;
-}
-
-.card-back {
-  background: #e0f2fe;
-  transform: rotateY(180deg);
-}
-
-/* FOOTER */
-footer {
-  margin: 25px 0;
-  font-size: 0.75rem;
-  color: #aaa;
-}
-
-/* === Spinner de carga === */
-.spinner {
-    width: 36px;
-    height: 36px;
-    border: 3px solid rgba(255,255,255,0.2);
-    border-top-color: #a78bfa;
+/* Burbujas decorativas */
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.12);
     border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 1rem;
 }
-@keyframes spin {
-    to { transform: rotate(360deg); }
+.main-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
 }
 
-/* === Test === */
-.test-question {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    padding: 1.2rem;
-    margin-bottom: 1rem;
+.main-header h1 {
+    font-family: 'Lexend', sans-serif !important;
+    font-size: 3rem !important;
+    font-weight: 700 !important;
+    margin: 0 0 0.5rem 0 !important;
+    letter-spacing: -0.5px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.12);
 }
-.test-options {
+
+.main-header p {
+    font-family: 'Lexend', sans-serif !important;
+    font-size: 1.05rem !important;
+    font-weight: 300 !important;
+    opacity: 0.93;
+    margin: 0 !important;
+    letter-spacing: 0.02em;
+}
+
+/* ── Tarjetas de bienvenida ── */
+.feature-card {
+    background: var(--blanco);
+    padding: 1.8rem 1.5rem;
+    border-radius: var(--radio);
+    border-top: 4px solid transparent;
+    background-clip: padding-box;
+    box-shadow: var(--sombra-m);
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--lila-fuerte), var(--rosa-fuerte));
+    border-radius: var(--radio) var(--radio) 0 0;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-l);
+}
+
+.feature-card h3 {
+    font-family: 'Lexend', sans-serif !important;
+    color: var(--texto-oscuro) !important;
+    margin-bottom: 0.7rem !important;
+    font-size: 1.15rem !important;
+}
+
+.feature-card p {
+    color: var(--texto-medio) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.7 !important;
+    font-weight: 300 !important;
+}
+
+/* ── Flashcard ── */
+.flashcard {
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    margin: 1.2rem 0;
+    box-shadow: var(--sombra-m);
+    text-align: center;
+    min-height: 180px;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 0.8rem;
-}
-.test-option {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: inherit;
-    border-radius: 8px;
-    padding: 0.6rem 1rem;
-    cursor: pointer;
-    text-align: left;
-    transition: background 0.2s;
-    font-size: 0.9rem;
-}
-.test-option:hover:not(:disabled) {
-    background: rgba(167,139,250,0.2);
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1.5px solid rgba(255,255,255,0.8);
 }
 
-/* === Explicación === */
-.explicacion-punto {
-    border-left: 3px solid #a78bfa;
-    padding: 0.6rem 1rem;
-    margin-bottom: 1rem;
-    background: rgba(167,139,250,0.05);
-    border-radius: 0 8px 8px 0;
+.flashcard:hover {
+    transform: scale(1.015);
+    box-shadow: var(--sombra-l);
 }
-.explicacion-punto h4 {
-    margin: 0 0 0.4rem;
-    font-size: 0.85rem;
-    color: #a78bfa;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+
+.flashcard small {
+    font-family: 'Lexend', sans-serif !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--texto-suave) !important;
+    margin-bottom: 1rem !important;
+    display: block !important;
+    font-weight: 500 !important;
+}
+
+.flashcard h2 {
+    font-family: 'Lexend', sans-serif !important;
+    font-size: 1.45rem !important;
+    color: var(--texto-oscuro) !important;
+    margin: 0 !important;
+    line-height: 1.55 !important;
+    font-weight: 600 !important;
+}
+
+/* ── File uploader ── */
+[data-testid="stFileUploader"] {
+    background: var(--blanco) !important;
+    border: 2px dashed var(--rosa-fuerte) !important;
+    border-radius: var(--radio) !important;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+[data-testid="stFileUploader"]:hover {
+    background: var(--rosa-suave) !important;
+    border-color: var(--rosa-vivo) !important;
+}
+
+/* ── Botones ── */
+.stButton > button {
+    font-family: 'Lexend', sans-serif !important;
+    font-weight: 500 !important;
+    border-radius: 12px !important;
+    border: none !important;
+    transition: all 0.22s ease !important;
+    letter-spacing: 0.01em !important;
+}
+
+/* Botón primario */
+div[data-testid="stButton"] button[kind="primary"],
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #ce93d8 0%, #f06292 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 16px rgba(240, 98, 146, 0.35) !important;
+    padding: 0.55rem 1.2rem !important;
+}
+
+div[data-testid="stButton"] button[kind="primary"]:hover,
+.stButton > button[kind="primary"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(240, 98, 146, 0.45) !important;
+    background: linear-gradient(135deg, #ba68c8 0%, #e91e8c 100%) !important;
+}
+
+/* Botón secundario */
+.stButton > button:not([kind="primary"]) {
+    background: var(--blanco) !important;
+    color: var(--texto-oscuro) !important;
+    border: 1.5px solid var(--lila-medio) !important;
+}
+
+.stButton > button:not([kind="primary"]):hover {
+    background: var(--lila-suave) !important;
+    border-color: var(--lila-fuerte) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ── Inputs ── */
+.stTextInput > div > div > input {
+    font-family: 'Lexend', sans-serif !important;
+    border-radius: 10px !important;
+    border: 1.5px solid var(--lila-medio) !important;
+    background: var(--blanco) !important;
+    color: var(--texto-oscuro) !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+    font-size: 0.92rem !important;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: var(--lila-fuerte) !important;
+    box-shadow: 0 0 0 3px rgba(206, 147, 216, 0.18) !important;
+}
+
+/* ── Chat input ── */
+.stChatInputContainer {
+    border-radius: 14px !important;
+    border: 1.5px solid var(--rosa-medio) !important;
+    background: var(--blanco) !important;
+    box-shadow: var(--sombra-s) !important;
+}
+
+.stChatInputContainer:focus-within {
+    border-color: var(--lila-fuerte) !important;
+    box-shadow: 0 0 0 3px rgba(206, 147, 216, 0.18) !important;
+}
+
+/* ── Mensajes de chat ── */
+[data-testid="stChatMessage"] {
+    background: var(--blanco) !important;
+    border-radius: var(--radio) !important;
+    border: 1px solid var(--rosa-medio) !important;
+    box-shadow: var(--sombra-s) !important;
+    margin-bottom: 0.8rem !important;
+    padding: 0.4rem 0.6rem !important;
+}
+
+/* "Press Enter to apply" — ocultar, no aporta nada visualmente */
+[data-testid="InputInstructions"] {
+    display: none !important;
+}
+
+/* ── Expander ── */
+.streamlit-expanderHeader {
+    font-family: 'Lexend', sans-serif !important;
+    font-weight: 600 !important;
+    background: var(--lavanda) !important;
+    border-radius: var(--radio) !important;
+    color: var(--texto-oscuro) !important;
+}
+
+/* ── Tabs ── */
+.stTabs [data-baseweb="tab-list"] {
+    background: transparent !important;
+    gap: 6px !important;
+    border-bottom: 2px solid var(--rosa-medio) !important;
+    padding-bottom: 0 !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-family: 'Lexend', sans-serif !important;
+    font-weight: 500 !important;
+    border-radius: 10px 10px 0 0 !important;
+    background: var(--blanco) !important;
+    color: var(--texto-medio) !important;
+    border: 1.5px solid var(--lila-medio) !important;
+    border-bottom: none !important;
+    padding: 0.55rem 1.3rem !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #ce93d8, #f06292) !important;
+    color: white !important;
+    border-color: transparent !important;
+    font-weight: 600 !important;
+}
+
+/* ── Barra de progreso ── */
+[data-testid="stProgressBar"] > div > div {
+    background: linear-gradient(90deg, #ce93d8, #f06292) !important;
+    border-radius: 10px !important;
+}
+
+/* ── Slider ── */
+[data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
+    background: linear-gradient(135deg, #ce93d8, #f06292) !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(206,147,216,0.4) !important;
+}
+
+/* ── Alertas ── */
+[data-testid="stAlert"] {
+    border-radius: var(--radio) !important;
+    border: none !important;
+    font-family: 'Lexend', sans-serif !important;
+}
+
+[data-testid="stAlert"][data-baseweb="notification"] {
+    box-shadow: var(--sombra-s) !important;
+}
+
+/* ── Radio buttons ── */
+.stRadio > div {
+    gap: 0.4rem !important;
+}
+
+.stRadio label {
+    background: var(--blanco) !important;
+    border: 1.5px solid var(--lila-medio) !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.18s ease !important;
+    cursor: pointer !important;
+    font-size: 0.92rem !important;
+}
+
+.stRadio label:hover {
+    background: var(--lila-suave) !important;
+    border-color: var(--lila-fuerte) !important;
+}
+
+/* ── Spinner ── */
+.stSpinner > div {
+    border-top-color: var(--rosa-fuerte) !important;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--rosa-suave); border-radius: 10px; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--lila-fuerte), var(--rosa-fuerte));
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--lila-vivo), var(--rosa-vivo));
+}
+
+/* ── Separadores ── */
+hr {
+    border: none !important;
+    height: 1.5px !important;
+    background: linear-gradient(90deg, transparent, var(--rosa-medio), transparent) !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* ── Subheaders y captions ── */
+h2, h3 {
+    font-family: 'Lexend', sans-serif !important;
+    color: var(--texto-oscuro) !important;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--texto-suave) !important;
+    font-size: 0.85rem !important;
+    font-weight: 300 !important;
+}
+
+/* ── Animación de entrada suave ── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.main-header,
+.feature-card,
+.flashcard,
+[data-testid="stFileUploader"] {
+    animation: fadeInUp 0.5s ease both;
 }
