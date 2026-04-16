@@ -16,15 +16,16 @@ def cargar_modelo_embeddings():
     return SentenceTransformer('all-MiniLM-L6-v2')
 
 
-def extraer_texto_pdf(archivo_pdf) -> str:
-    """Extrae todo el texto de un PDF página a página."""
+def extraer_texto_pdf(archivo_pdf) -> tuple:
+    """Extrae todo el texto de un PDF página a página. Devuelve (texto, num_paginas)."""
     texto = ""
     with pdfplumber.open(archivo_pdf) as pdf:
+        num_paginas = len(pdf.pages)
         for pagina in pdf.pages:
             contenido = pagina.extract_text()
             if contenido:
                 texto += contenido + "\n"
-    return texto.strip()
+    return texto.strip(), num_paginas
 
 
 def dividir_en_fragmentos(texto: str, tamano: int = 400, solapamiento: int = 50) -> list:

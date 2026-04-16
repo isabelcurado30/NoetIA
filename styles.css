@@ -1,31 +1,28 @@
 /* ══════════════════════════════════════════════
-   StudyAI — Estética pastel rosa & lila
-   Fuentes: Playfair Display (títulos) + Lexend (cuerpo)
+   NoetIA — Estética pastel verde salvia & lavanda
+   Fuente: Lexend (todo el cuerpo)
    ══════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lexend:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
 
 /* ── Variables ── */
 :root {
-    --rosa-suave:    #fce4ec;
-    --rosa-medio:    #f8bbd0;
-    --rosa-fuerte:   #f48fb1;
-    --rosa-vivo:     #ec407a;
-    --lila-suave:    #f3e5f5;
-    --lila-medio:    #e1bee7;
-    --lila-fuerte:   #ce93d8;
-    --lila-vivo:     #ab47bc;
-    --lavanda:       #ede7f6;
-    --crema:         #fff8fb;
-    --blanco:        #ffffff;
-    --texto-oscuro:  #3d2c4e;
-    --texto-medio:   #7a5e8a;
-    --texto-suave:   #b89ec4;
-    --sombra-s:      0 2px 12px rgba(206,147,216,0.12);
-    --sombra-m:      0 6px 24px rgba(206,147,216,0.20);
-    --sombra-l:      0 12px 40px rgba(206,147,216,0.28);
-    --radio:         16px;
-    --radio-lg:      24px;
+    --verde-suave:    #e8f3e6;
+    --verde-medio:    #b8d4b3;
+    --verde-fuerte:   #6fa870;
+    --verde-vivo:     #4a8f52;
+    --gris-claro:     #f3f5f2;
+    --gris-medio:     #dde3db;
+    --crema:          #f8faf7;
+    --blanco:         #ffffff;
+    --texto-oscuro:   #1e3328;
+    --texto-medio:    #4a6b54;
+    --texto-suave:    #90a898;
+    --sombra-s:       0 2px 12px rgba(111,168,112,0.10);
+    --sombra-m:       0 6px 24px rgba(111,168,112,0.16);
+    --sombra-l:       0 12px 40px rgba(111,168,112,0.22);
+    --radio:          16px;
+    --radio-lg:       24px;
 }
 
 /* ── Preservar fuente de iconos de Streamlit (Material Symbols) ── */
@@ -37,12 +34,11 @@ span[class*="material-symbols"],
     font-family: 'Material Symbols Rounded' !important;
 }
 
-/* ── Reset tipografía — Lexend en todo excepto títulos ── */
+/* ── Tipografía — Lexend en todo ── */
 html, body {
     font-family: 'Lexend', sans-serif !important;
 }
 
-/* Forzar Lexend en contenedores de texto (no en iconos) */
 [data-testid="stMarkdownContainer"] p,
 [data-testid="stMarkdownContainer"] li,
 [data-testid="stMarkdownContainer"] a,
@@ -58,7 +54,7 @@ p, li, label {
     font-family: 'Lexend', sans-serif !important;
 }
 
-/* Restaurar visibilidad del botón del sidebar */
+/* ── Restaurar botón del sidebar ── */
 [data-testid="collapsedControl"],
 [data-testid="stSidebarCollapsedControl"],
 [data-testid="stBaseButton-header"],
@@ -70,7 +66,6 @@ button[kind="header"] {
     background: transparent !important;
 }
 
-/* Asegurar que los SVG e iconos internos de Streamlit se vean */
 [data-testid="collapsedControl"] svg,
 [data-testid="stBaseButton-header"] svg,
 header svg {
@@ -79,20 +74,20 @@ header svg {
     visibility: visible !important;
 }
 
-/* ── Fondo general con patrón sutil ── */
+/* ── Fondo general ── */
 .stApp {
-    background-color: #fdf6fb !important;
+    background-color: var(--crema) !important;
     background-image:
-        radial-gradient(circle at 20% 20%, #f8bbd022 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, #e1bee722 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, #fce4ec11 0%, transparent 70%) !important;
+        radial-gradient(circle at 15% 15%, #b8d4b318 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, #e8f3e620 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #dde3db10 0%, transparent 70%) !important;
     min-height: 100vh;
 }
 
 /* ── Sidebar ── */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #fdf2f8 0%, #f3e5f5 100%) !important;
-    border-right: 1.5px solid var(--rosa-medio) !important;
+    background: linear-gradient(180deg, #f4f8f3 0%, #edf3eb 100%) !important;
+    border-right: 1.5px solid var(--verde-medio) !important;
 }
 
 section[data-testid="stSidebar"] * {
@@ -110,7 +105,7 @@ section[data-testid="stSidebar"] .stTextInput > label {
 .main-header {
     text-align: center;
     padding: 3rem 2rem 2.5rem;
-    background: linear-gradient(135deg, #ce93d8 0%, #f06292 55%, #ffb3c6 100%);
+    background: linear-gradient(135deg, #5a9e5b 0%, #6fa870 45%, #8ec48f 100%);
     color: white;
     border-radius: var(--radio-lg);
     margin-bottom: 2rem;
@@ -119,7 +114,6 @@ section[data-testid="stSidebar"] .stTextInput > label {
     overflow: hidden;
 }
 
-/* Burbujas decorativas */
 .main-header::before {
     content: '';
     position: absolute;
@@ -163,9 +157,11 @@ section[data-testid="stSidebar"] .stTextInput > label {
     border-top: 4px solid transparent;
     background-clip: padding-box;
     box-shadow: var(--sombra-m);
-    height: 100%;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     position: relative;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
 }
 
 .feature-card::before {
@@ -173,7 +169,7 @@ section[data-testid="stSidebar"] .stTextInput > label {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--lila-fuerte), var(--rosa-fuerte));
+    background: linear-gradient(90deg, var(--verde-fuerte), var(--verde-medio));
     border-radius: var(--radio) var(--radio) 0 0;
 }
 
@@ -240,14 +236,75 @@ section[data-testid="stSidebar"] .stTextInput > label {
 /* ── File uploader ── */
 [data-testid="stFileUploader"] {
     background: var(--blanco) !important;
-    border: 2px dashed var(--rosa-fuerte) !important;
     border-radius: var(--radio) !important;
-    transition: border-color 0.2s, background 0.2s;
 }
 
-[data-testid="stFileUploader"]:hover {
-    background: var(--rosa-suave) !important;
-    border-color: var(--rosa-vivo) !important;
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--verde-suave) !important;
+    border: 2px dashed var(--verde-fuerte) !important;
+    border-radius: var(--radio) !important;
+    transition: border-color 0.2s, background 0.2s !important;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    background: var(--verde-medio) !important;
+    border-color: var(--verde-vivo) !important;
+}
+
+/* Neutralizar el icono de subida de Streamlit (upload cloud) */
+[data-testid="stFileUploaderDropzone"] svg {
+    color: var(--verde-fuerte) !important;
+    fill: var(--verde-fuerte) !important;
+}
+
+/* Icono del archivo ya cargado (documento con color morado por defecto) */
+[data-testid="stFileUploader"] svg,
+[data-testid="stFileUploaderFile"] svg,
+[data-testid="stFileUploaderFileName"] ~ * svg,
+[data-testid="stFileUploader"] [data-testid*="Icon"] svg,
+[data-testid="stFileUploader"] span svg,
+[data-testid="stFileUploader"] button svg {
+    color: var(--verde-fuerte) !important;
+    fill: var(--verde-fuerte) !important;
+}
+
+/* Forzar verde en cualquier SVG dentro del uploader */
+[data-testid="stFileUploader"] svg path {
+    fill: var(--verde-fuerte) !important;
+}
+
+/* ── Bootstrap Icons — estilos base ── */
+.bi {
+    line-height: 1;
+    vertical-align: -0.1em;
+}
+
+.icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    background: var(--verde-suave);
+    border-radius: 50%;
+    color: var(--verde-vivo);
+    font-size: 1.5rem;
+    margin-bottom: 0.7rem;
+    border: 1.5px solid var(--verde-medio);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.icon-circle-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    background: var(--verde-suave);
+    border-radius: 50%;
+    color: var(--verde-vivo);
+    font-size: 1rem;
+    border: 1px solid var(--verde-medio);
 }
 
 /* ── Botones ── */
@@ -263,29 +320,29 @@ section[data-testid="stSidebar"] .stTextInput > label {
 /* Botón primario */
 div[data-testid="stButton"] button[kind="primary"],
 .stButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #ce93d8 0%, #f06292 100%) !important;
+    background: linear-gradient(135deg, #5a9e5b 0%, #7fbf80 100%) !important;
     color: white !important;
-    box-shadow: 0 4px 16px rgba(240, 98, 146, 0.35) !important;
+    box-shadow: 0 4px 16px rgba(90,158,91,0.30) !important;
     padding: 0.55rem 1.2rem !important;
 }
 
 div[data-testid="stButton"] button[kind="primary"]:hover,
 .stButton > button[kind="primary"]:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 0 8px 24px rgba(240, 98, 146, 0.45) !important;
-    background: linear-gradient(135deg, #ba68c8 0%, #e91e8c 100%) !important;
+    box-shadow: 0 8px 24px rgba(90,158,91,0.42) !important;
+    background: linear-gradient(135deg, #4a8f52 0%, #6fa870 100%) !important;
 }
 
 /* Botón secundario */
 .stButton > button:not([kind="primary"]) {
     background: var(--blanco) !important;
     color: var(--texto-oscuro) !important;
-    border: 1.5px solid var(--lila-medio) !important;
+    border: 1.5px solid var(--verde-medio) !important;
 }
 
 .stButton > button:not([kind="primary"]):hover {
-    background: var(--lila-suave) !important;
-    border-color: var(--lila-fuerte) !important;
+    background: var(--gris-claro) !important;
+    border-color: var(--verde-fuerte) !important;
     transform: translateY(-1px) !important;
 }
 
@@ -293,7 +350,7 @@ div[data-testid="stButton"] button[kind="primary"]:hover,
 .stTextInput > div > div > input {
     font-family: 'Lexend', sans-serif !important;
     border-radius: 10px !important;
-    border: 1.5px solid var(--lila-medio) !important;
+    border: 1.5px solid var(--gris-medio) !important;
     background: var(--blanco) !important;
     color: var(--texto-oscuro) !important;
     transition: border-color 0.2s, box-shadow 0.2s !important;
@@ -301,44 +358,82 @@ div[data-testid="stButton"] button[kind="primary"]:hover,
 }
 
 .stTextInput > div > div > input:focus {
-    border-color: var(--lila-fuerte) !important;
-    box-shadow: 0 0 0 3px rgba(206, 147, 216, 0.18) !important;
+    border-color: var(--verde-fuerte) !important;
+    box-shadow: 0 0 0 3px rgba(111,168,112,0.18) !important;
 }
 
 /* ── Chat input ── */
-.stChatInputContainer {
+.stChatInputContainer,
+[data-testid="stChatInputContainer"],
+[data-testid="stChatInput"] {
     border-radius: 14px !important;
-    border: 1.5px solid var(--rosa-medio) !important;
+    border: 1.5px solid var(--gris-medio) !important;
     background: var(--blanco) !important;
+    background-color: var(--blanco) !important;
     box-shadow: var(--sombra-s) !important;
 }
 
-.stChatInputContainer:focus-within {
-    border-color: var(--lila-fuerte) !important;
-    box-shadow: 0 0 0 3px rgba(206, 147, 216, 0.18) !important;
+.stChatInputContainer:focus-within,
+[data-testid="stChatInputContainer"]:focus-within {
+    border-color: var(--verde-fuerte) !important;
+    box-shadow: 0 0 0 3px rgba(111,168,112,0.18) !important;
+    background: var(--blanco) !important;
+}
+
+/* Textarea interior del chat */
+[data-testid="stChatInput"] textarea,
+.stChatInputContainer textarea {
+    background: var(--blanco) !important;
+    background-color: var(--blanco) !important;
+    color: var(--texto-oscuro) !important;
+    caret-color: var(--verde-fuerte) !important;
+}
+
+/* Botón de enviar del chat */
+[data-testid="stChatInput"] button,
+.stChatInputContainer button {
+    color: var(--verde-fuerte) !important;
 }
 
 /* ── Mensajes de chat ── */
 [data-testid="stChatMessage"] {
     background: var(--blanco) !important;
     border-radius: var(--radio) !important;
-    border: 1px solid var(--rosa-medio) !important;
+    border: 1px solid var(--gris-medio) !important;
     box-shadow: var(--sombra-s) !important;
     margin-bottom: 0.8rem !important;
     padding: 0.4rem 0.6rem !important;
 }
 
-/* "Press Enter to apply" — ocultar, no aporta nada visualmente */
+/* "Press Enter to apply" — ocultar */
 [data-testid="InputInstructions"] {
     display: none !important;
 }
 
 /* ── Expander ── */
-.streamlit-expanderHeader {
+.streamlit-expanderHeader,
+[data-testid="stExpander"] details summary,
+[data-testid="stExpander"] > details > summary,
+details summary {
     font-family: 'Lexend', sans-serif !important;
     font-weight: 600 !important;
-    background: var(--lavanda) !important;
+    background: var(--gris-claro) !important;
     border-radius: var(--radio) !important;
+    color: var(--texto-oscuro) !important;
+}
+
+/* Expander body */
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] > details {
+    background: var(--blanco) !important;
+    border: 1.5px solid var(--gris-medio) !important;
+    border-radius: var(--radio) !important;
+}
+
+/* Neutralise any lavender/purple Streamlit may inject */
+[data-testid="stExpander"] details[open] > summary,
+[data-testid="stExpander"] summary:hover {
+    background: var(--verde-suave) !important;
     color: var(--texto-oscuro) !important;
 }
 
@@ -346,7 +441,7 @@ div[data-testid="stButton"] button[kind="primary"]:hover,
 .stTabs [data-baseweb="tab-list"] {
     background: transparent !important;
     gap: 6px !important;
-    border-bottom: 2px solid var(--rosa-medio) !important;
+    border-bottom: 2px solid var(--verde-medio) !important;
     padding-bottom: 0 !important;
 }
 
@@ -356,7 +451,7 @@ div[data-testid="stButton"] button[kind="primary"]:hover,
     border-radius: 10px 10px 0 0 !important;
     background: var(--blanco) !important;
     color: var(--texto-medio) !important;
-    border: 1.5px solid var(--lila-medio) !important;
+    border: 1.5px solid var(--gris-medio) !important;
     border-bottom: none !important;
     padding: 0.55rem 1.3rem !important;
     font-size: 0.9rem !important;
@@ -364,23 +459,40 @@ div[data-testid="stButton"] button[kind="primary"]:hover,
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, #ce93d8, #f06292) !important;
+    background: linear-gradient(135deg, #5a9e5b, #8ec48f) !important;
     color: white !important;
     border-color: transparent !important;
     font-weight: 600 !important;
 }
 
+/* Indicador de pestaña activa (la barrita inferior que pone Streamlit) */
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+    background-color: var(--verde-fuerte) !important;
+    background: var(--verde-fuerte) !important;
+}
+
 /* ── Barra de progreso ── */
 [data-testid="stProgressBar"] > div > div {
-    background: linear-gradient(90deg, #ce93d8, #f06292) !important;
+    background: linear-gradient(90deg, var(--verde-fuerte), var(--verde-medio)) !important;
     border-radius: 10px !important;
 }
 
 /* ── Slider ── */
+/* El color primario del tema (config.toml) controla la mayor parte.
+   Estos refuerzos cubren bordes y sombras del thumb. */
 [data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
-    background: linear-gradient(135deg, #ce93d8, #f06292) !important;
+    background: var(--verde-fuerte) !important;
     border: none !important;
-    box-shadow: 0 2px 8px rgba(206,147,216,0.4) !important;
+    box-shadow: 0 2px 8px rgba(111,168,112,0.38) !important;
+}
+
+/* Track fill — override cualquier inline style morado que inyecte BaseWeb */
+[data-testid="stSlider"] [data-baseweb="slider"] div[style*="background"] {
+    background-color: var(--verde-fuerte) !important;
+}
+[data-testid="stSlider"] [data-baseweb="slider"] [role="progressbar"] {
+    background: var(--verde-fuerte) !important;
 }
 
 /* ── Alertas ── */
@@ -395,13 +507,30 @@ div[data-testid="stButton"] button[kind="primary"]:hover,
 }
 
 /* ── Radio buttons ── */
+/* El tema (config.toml) colorea el estado seleccionado.
+   Estos refuerzos cubren bordes y círculo interior. */
+[data-baseweb="radio"] [role="radio"] {
+    border-color: var(--verde-medio) !important;
+}
+
+[data-baseweb="radio"] [role="radio"][aria-checked="true"] {
+    border-color: var(--verde-fuerte) !important;
+    background-color: var(--verde-fuerte) !important;
+}
+
+/* Círculo interior del radio seleccionado */
+[data-baseweb="radio"] [role="radio"][aria-checked="true"] div,
+[data-baseweb="radio"] [role="radio"][aria-checked="true"] span {
+    background: white !important;
+}
+
 .stRadio > div {
     gap: 0.4rem !important;
 }
 
 .stRadio label {
     background: var(--blanco) !important;
-    border: 1.5px solid var(--lila-medio) !important;
+    border: 1.5px solid var(--gris-medio) !important;
     border-radius: 10px !important;
     padding: 0.5rem 1rem !important;
     transition: all 0.18s ease !important;
@@ -410,35 +539,35 @@ div[data-testid="stButton"] button[kind="primary"]:hover,
 }
 
 .stRadio label:hover {
-    background: var(--lila-suave) !important;
-    border-color: var(--lila-fuerte) !important;
+    background: var(--verde-suave) !important;
+    border-color: var(--verde-fuerte) !important;
 }
 
 /* ── Spinner ── */
 .stSpinner > div {
-    border-top-color: var(--rosa-fuerte) !important;
+    border-top-color: var(--verde-fuerte) !important;
 }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 7px; height: 7px; }
-::-webkit-scrollbar-track { background: var(--rosa-suave); border-radius: 10px; }
+::-webkit-scrollbar-track { background: var(--gris-claro); border-radius: 10px; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, var(--lila-fuerte), var(--rosa-fuerte));
+    background: var(--verde-medio);
     border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, var(--lila-vivo), var(--rosa-vivo));
+    background: var(--verde-fuerte);
 }
 
 /* ── Separadores ── */
 hr {
     border: none !important;
     height: 1.5px !important;
-    background: linear-gradient(90deg, transparent, var(--rosa-medio), transparent) !important;
+    background: linear-gradient(90deg, transparent, var(--gris-medio), transparent) !important;
     margin: 1.5rem 0 !important;
 }
 
-/* ── Subheaders y captions ── */
+/* ── Subheaders ── */
 h2, h3 {
     font-family: 'Lexend', sans-serif !important;
     color: var(--texto-oscuro) !important;
@@ -450,15 +579,255 @@ h2, h3 {
     font-weight: 300 !important;
 }
 
-/* ── Animación de entrada suave ── */
+/* ── Header badge y pills ── */
+.header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.20);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 0.3rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.9rem;
+    font-family: 'Lexend', sans-serif;
+}
+
+.header-pills {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.header-pill {
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.40);
+    border-radius: 20px;
+    padding: 0.28rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-family: 'Lexend', sans-serif;
+}
+
+/* ── Sidebar pasos ── */
+.sidebar-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.82rem;
+    color: #4a7060;
+    font-family: 'Lexend', sans-serif;
+}
+
+.sidebar-step-num {
+    background: linear-gradient(135deg, #5a9e5b, #8ec48f);
+    color: white;
+    border-radius: 50%;
+    width: 1.3rem;
+    height: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.sidebar-doc-info {
+    background: var(--verde-suave);
+    border: 1px solid var(--verde-medio);
+    border-radius: var(--radio);
+    padding: 0.75rem 0.9rem;
+    font-family: 'Lexend', sans-serif;
+}
+
+/* ── Pasos de bienvenida ── */
+/* ── Label del file uploader ── */
+[data-testid="stFileUploader"] > label {
+    padding-left: 0.5rem !important;
+    font-family: 'Lexend', sans-serif !important;
+    font-weight: 500 !important;
+    color: var(--texto-oscuro) !important;
+    font-size: 0.95rem !important;
+}
+
+.step-card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+    box-shadow: var(--sombra-m);
+    border: 1px solid var(--verde-suave);
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-l);
+}
+
+.step-number {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #5a9e5b, #8ec48f);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    letter-spacing: 0.08em;
+    font-family: 'Lexend', sans-serif;
+}
+
+.step-icon-wrap {
+    font-size: 2.2rem;
+    margin: 0.8rem 0 0.6rem;
+    display: block;
+}
+
+.step-card h4 {
+    font-family: 'Lexend', sans-serif !important;
+    color: #1e3a28 !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.step-card p {
+    font-family: 'Lexend', sans-serif !important;
+    color: #4a7060 !important;
+    font-size: 0.87rem !important;
+    line-height: 1.65 !important;
+    font-weight: 300 !important;
+}
+
+/* ── Feature cards (icono grande) ── */
+.feature-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.7rem;
+}
+
+/* ── Tech badges ── */
+.tech-section {
+    margin: 2rem 0 1rem;
+    text-align: center;
+}
+
+.tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tech-badge {
+    background: var(--blanco);
+    border: 1.5px solid var(--verde-medio);
+    border-radius: 20px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--texto-medio);
+    font-family: 'Lexend', sans-serif;
+    transition: all 0.2s;
+}
+
+.tech-badge:hover {
+    background: var(--verde-suave);
+    border-color: var(--verde-fuerte);
+    color: var(--texto-oscuro);
+}
+
+/* ── Métricas del documento ── */
+.metrics-row {
+    display: flex;
+    gap: 1rem;
+    margin: 1.2rem 0 1.5rem;
+    flex-wrap: wrap;
+}
+
+.metric-card {
+    flex: 1;
+    min-width: 120px;
+    background: var(--blanco);
+    border: 1.5px solid var(--verde-medio);
+    border-radius: var(--radio);
+    padding: 1rem 1.2rem;
+    text-align: center;
+    box-shadow: var(--sombra-s);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-m);
+}
+
+.metric-card--active {
+    background: linear-gradient(135deg, #e8f3e6, #d4ebd4) !important;
+    border-color: var(--verde-fuerte) !important;
+}
+
+.metric-icon {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--verde-fuerte);
+}
+
+.metric-value {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    line-height: 1.1;
+}
+
+.metric-label {
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    margin-top: 0.2rem;
+}
+
+/* ── Animaciones ── */
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+}
+
 .main-header,
 .feature-card,
+.step-card,
 .flashcard,
+.metric-card,
 [data-testid="stFileUploader"] {
-    animation: fadeInUp 0.5s ease both;
+    animation: fadeInUp 0.45s ease both;
+}
+
+.step-icon-wrap {
+    animation: float 3s ease-in-out infinite;
+}
+
+.feature-icon {
+    animation: float 3.5s ease-in-out infinite;
 }
